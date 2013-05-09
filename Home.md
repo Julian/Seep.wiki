@@ -11,3 +11,34 @@ Allow for optional data coercion (i.e. tranformation/conversion) of properties (
 ### thoughts on API
 
 deserializer = SeepDeserializer(schema, coersions={"integer" : int}).deserialize(instance)
+
+
+### other stuff
+`
+progress = {
+	"type" : "string",
+	"enum" : [ "UNASSIGNED", "NOT_ACCEPTED", "NOT_STARTED", "IN_PROGRESS", "COMPLETED", "OBSOLETE" ]
+}
+
+task = {
+	"type" : "object",
+	"additionalProperties" : False,
+	"properties" : {
+		"name" : { "type" : "string" },
+		"number" : { "type" : "number" }
+	},
+	"required" : [ 'name' ]
+}
+
+assigned_task =  Schema(task).add({
+	"scheduled_start" : {"type" : "datetime", },
+	"scheduled_duration" : {"type" : "number"},
+})
+
+active_task = Schema(assigned_task).add({
+	"actual_start" : {"type" : "string"},
+	"actual_duration" : {"type" : "number"},
+	"progress" : progress,
+})
+
+`
