@@ -49,7 +49,7 @@ The question is, if we know we're going to be coercing the data into the new for
 	
 	# some possibilities:
 	"scheduled_start" : {"type" : mydatetime_coersion_function }
-	"scheduled_start" : {"type" : "mydatetime" }  # "mydatetime" and mydatetime_coersion_function is registered with the validator
+	"scheduled_start" : {"type" : "mydatetime" }  # "mydatetime" and mydatetime_coersion_function is pre-registered with the validator/serializer (see Julian's SeepSerializer above)
 
 
 
@@ -62,30 +62,23 @@ The question is, if we know we're going to be coercing the data into the new for
 
 a simple wrapper I found useful
 
-	progress = {
-		"type" : "string",
-		"enum" : [ "UNASSIGNED", "NOT_ACCEPTED", "NOT_STARTED", "IN_PROGRESS", "COMPLETED", "OBSOLETE" ]
-	}
-
 	task = {
 		"type" : "object",
 		"additionalProperties" : False,
 		"properties" : {
 			"name" : { "type" : "string" },
-			"number" : { "type" : "number" }
+			"id" : { "type" : "number" }
 		},
-		"required" : [ 'name' ]
+		"required" : [ 'id' ]
 	}
 
 	assigned_task =  Schema(task).add({
-		"scheduled_start" : {"type" : "string", "coerce" : "mydatetime" },
-		"scheduled_duration" : {"type" : "number"},
+		"scheduled_start" : {"type" : "string" },
 	})
 
-	active_task = Schema(assigned_task).add({
+	completed_task = Schema(assigned_task).add({
 		"actual_start" : {"type" : "string"},
 		"actual_duration" : {"type" : "number"},
-		"progress" : progress,
 	})
 
 
