@@ -12,6 +12,7 @@ Welcome to the Seep wiki!
 SS: I guess 'serialization' is the term colander uses to describe the movement of data from server to client, but I find this term a little misleading (and unintuitive) in this context
 
 SS: I would take #2 a step further and suggest that you could generalize the 'serialization' process and have the schema not merely fill in defaults but transform the data further:
+
 1. fills in defaults where values are missing
 2. rename/coerce fields/values 
 3. remove/omit fields  (say you have a mongo row and want to expose most but not all fields)
