@@ -8,12 +8,15 @@ Welcome to the Seep wiki!
 ### purpose 
 Allow for optional data coercion (i.e. tranformation/conversion) of properties (and their names) during the validation process.
 
-### thoughts on API
 
-deserializer = SeepDeserializer(schema, coersions={"integer" : int}).deserialize(instance)
+### brainstorming
+
+Julian's thoughts
+
+	deserializer = SeepDeserializer(schema, coersions={"integer" : int}).deserialize(instance)
 
 
-### brainstorm
+Shaun thoughts
 
 a possible test case: a property that could be passed in many forms
 
@@ -46,7 +49,7 @@ The question is, if we know we're going to be coercing the data into the new for
 	
 	# some possibilities:
 	"scheduled_start" : {"type" : mydatetime_coersion_function }
-	"scheduled_start" : {"type" : "mydatetime" }  # mydatetime is registered with the validator
+	"scheduled_start" : {"type" : "mydatetime" }  # "mydatetime" and mydatetime_coersion_function is registered with the validator
 
 
 
