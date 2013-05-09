@@ -58,8 +58,9 @@ The question is, if we know we're going to be coercing the data into the new for
 
 
 
+### other randomness
 
-a simple wrapper for easy extension / 'subclassing'
+a simple wrapper I found useful
 
 	progress = {
 		"type" : "string",
@@ -86,3 +87,8 @@ a simple wrapper for easy extension / 'subclassing'
 		"actual_duration" : {"type" : "number"},
 		"progress" : progress,
 	})
+
+
+	active_task(data)   # use __callable__ 
+	active_task.validate(data)  
+
