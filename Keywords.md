@@ -36,6 +36,7 @@ seep.deserialize(
     {"properties" : {"today" : {"coerce" : "ddmmyyyy"}}},
     coersions={"ddmmyyyy" : lambda date : datetime.strptime(date, "%d/%m/%y").date},
 )
+```
 
 ### Output
 ```
