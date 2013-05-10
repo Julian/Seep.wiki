@@ -15,6 +15,7 @@ seep.deserialize(
     {"info" : {"id" : "abc123"}},
     {"properties" : {"info" : {"annotate" : "Car", {"properties" : {"id" : {"annotate" : "license"}}}},
 )
+```
 
 ### Output
 ```
