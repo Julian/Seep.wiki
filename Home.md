@@ -11,6 +11,8 @@ Welcome to the Seep wiki!
 
 SS: I guess 'serialization' is the term colander uses to describe the movement of data from server to client, but I find this term a little misleading (and unintuitive) in this context
 
+LR: Inbound / outbound schemas?
+
 SS: I would take #2 a step further and suggest that you could generalize the 'serialization' process and have the schema not merely fill in defaults but transform the data further:
 
 1. fills in defaults where values are missing
@@ -19,6 +21,7 @@ SS: I would take #2 a step further and suggest that you could generalize the 'se
 
 to this end, there is really no distinction between the serialization or deserialization process.  They are both transformations with rules that are enabled or disabled depending on what you're trying to do.
 
+LR: remove/omit could be a 'relaxed' validator mode which drops disallowed additional properties instead of recording the validation error.
 
 ### brainstorming
 
@@ -65,7 +68,11 @@ The question is, if we know we're going to be coercing the data into the new for
 
 
 
+Laurence's thoughts
 
+The distinction between serialization and deserialization is really about trying to cram two similar schemas into document. In my experience schemas also vary across the 'user role' access, with admin users having more options than standard users having more options than anonymous users.
+
+The spec states: [A JSON Schema MAY contain properties which are not schema keywords.](http://json-schema.org/latest/json-schema-core.html#anchor5). It seems reasonable to add custom keywords that might be used to tweak / filter down a schema for the particular purpose to which it is to be applied.
 
 
 
@@ -95,4 +102,3 @@ a simple wrapper I found useful
 
 	active_task(data)   # use __callable__ 
 	active_task.validate(data)  
-
