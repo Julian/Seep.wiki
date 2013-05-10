@@ -34,7 +34,7 @@ Coerces a property's value into a different (Python) type upon deserialization.
 seep.deserialize(
     {"today" : "01/01/2013"},
     {"properties" : {"today" : {"coerce" : "ddmmyyyy"}}},
-    coersions={"ddmmyyyy" : lambda date : datetime.strptime(date, "%d/%m/%y").date},
+    coercions={"ddmmyyyy" : lambda date : datetime.strptime(date, "%d/%m/%y").date},
 )
 ```
 
@@ -42,3 +42,20 @@ seep.deserialize(
 ```
 {"today" : datetime.datetime(2013, 01, 01)}
 ```
+
+# Extract
+
+Pulls up a value from a container.
+
+## Example
+
+```
+seep.deserialize(
+    {"now" : 123},
+    {"properties" : {"now" : {"extract" : True}}},
+)
+```
+
+## Output
+
+123
