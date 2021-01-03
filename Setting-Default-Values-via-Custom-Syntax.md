@@ -181,7 +181,7 @@ class TestMagicValidator(TestCase):
             },
         }
         validator = get_magic_validator(schema)
-        with patch("uuid.uuid4") as mock_utils, \
+        with patch("default_setter_validator.uuid.uuid4") as mock_utils, \
             patch("default_setter_validator.datetime") as mock_dt:
             mock_dt.now = Mock(return_value=datetime(2020, 1, 1, 0, 0, 0, tzinfo=timezone.utc))
             mock_utils.return_value = "16fd2706-8baf-433b-82eb-8c7fada847da"
